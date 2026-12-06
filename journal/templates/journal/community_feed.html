@@ -1,0 +1,528 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="community-feed-section">
+
+    <div class="community-feed-container">
+
+        <!-- COMMUNITY HEADING -->
+        <div class="community-feed-heading">
+
+            <h1>Nature Community</h1>
+
+            <p>Discover beautiful experiences shared by nature lovers.</p>
+
+            <a href="{% url 'create_community_post' %}"
+               class="community-share-button">
+                + Share Your Story
+            </a>
+
+            {% if user.is_authenticated %}
+                <a href="{% url 'my_wishlist' %}"
+                   class="community-share-button">
+                    🔖 My Wishlist
+                </a>
+            {% endif %}
+
+        </div>
+
+
+        <!-- COMMENT SUCCESS / ERROR MESSAGES -->
+        {% if messages %}
+            {% for message in messages %}
+                {% if 'comment' in message.tags %}
+                    <div class="community-success community-comment-notice">
+                        {{ message }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+
+
+        <!-- COMMUNITY SEARCH + ADVANCED FILTERS -->
+        <div class="community-search-section">
+
+            <!-- SEARCH FORM -->
+            <form method="GET"
+                  action="{% url 'community_feed' %}"
+                  class="community-search-form">
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ search_query }}"
+                    placeholder="Search stories, locations or authors..."
+                    aria-label="Search community stories"
+                    autocomplete="off"
+                >
+
+                <button type="submit">
+                    🔍 Search
+                </button>
+
+            </form>
+
+
+            <!-- ADVANCED FILTER FORM -->
+            <form method="GET"
+                  action="{% url 'community_feed' %}"
+                  class="community-filter-form">
+
+                <!-- PRESERVE SEARCH QUERY -->
+                <input
+                    type="hidden"
+                    name="q"
+                    value="{{ search_query }}"
+                >
+
+                <!-- LOCATION FILTER -->
+                <div class="community-filter-field">
+
+                    <label for="community-location">
+                        📍 Location
+                    </label>
+
+                    <select
+                        name="location"
+                        id="community-location"
+                    >
+
+                        <option value="">
+                            All Locations
+                        </option>
+
+                        {% for location in location_options %}
+
+                            <option
+                                value="{{ location }}"
+                                {% if location_query == location %}selected{% endif %}
+                            >
+                                {{ location }}
+                            </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <!-- VISIT DATE FILTER -->
+                <div class="community-filter-field">
+
+                    <label for="community-visit-date">
+                        📅 Visit Date
+                    </label>
+
+                    <input
+                        type="date"
+                        name="visit_date"
+                        id="community-visit-date"
+                        value="{{ visit_date }}"
+                    >
+
+                </div>
+
+
+                <!-- FILTER ACTIONS -->
+                <div class="community-filter-actions">
+
+                    <button
+                        type="submit"
+                        class="community-filter-button"
+                    >
+                        Apply Filters
+                    </button>
+
+                    <a
+                        href="{% url 'community_feed' %}"
+                        class="community-filter-clear"
+                    >
+                        Clear All
+                    </a>
+
+                </div>
+
+            </form>
+
+
+            <!-- ACTIVE FILTER INFORMATION -->
+            {% if search_query or location_query or visit_date %}
+
+                <p class="community-search-result">
+                    Showing stories matching your search and filters.
+                </p>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- COMMUNITY POSTS -->
+        <div class="community-post-grid">
+
+            {% for post in community_posts %}
+
+                <article class="community-post-card"
+                         id="community-post-{{ post.pk }}">
+
+                    <!-- POST IMAGE -->
+                    <div class="community-post-image"
+                         style="--story-image: url('{{ post.image.url }}');">
+
+                        <img src="{{ post.image.url }}"
+                             alt="{{ post.title }}">
+
+                    </div>
+
+
+                    <!-- POST CONTENT -->
+                    <div class="community-post-content">
+
+                        <!-- AUTHOR -->
+                        <div class="community-post-author">
+                            <span>👤</span>
+                            {{ post.author.username }}
+                        </div>
+
+
+                        <!-- TITLE -->
+                        <h2>{{ post.title }}</h2>
+
+
+                        <!-- EXPERIENCE WITH READ MORE -->
+                        <div class="community-experience-wrapper">
+
+                            <p class="community-post-experience">
+                                {{ post.experience }}
+                            </p>
+
+                            <button type="button"
+                                    class="community-read-more"
+                                    hidden>
+                                Read More
+                            </button>
+
+                        </div>
+
+
+                        <!-- LOCATION -->
+                        {% if post.location %}
+                            <p class="community-post-meta">
+                                📍 {{ post.location }}
+                            </p>
+                        {% endif %}
+
+
+                        <!-- VISIT DATE -->
+                        {% if post.visit_date %}
+                            <p class="community-post-meta">
+                                📅 {{ post.visit_date|date:"M d, Y" }}
+                            </p>
+                        {% endif %}
+
+
+                        <!-- LIKE, SAVE AND COMMENT ACTIONS -->
+                        <div class="community-like-area">
+
+                            <!-- LIKE GROUP -->
+                            <div class="community-like-group">
+
+                                {% if user.is_authenticated %}
+
+                                    <form method="POST"
+                                          action="{% url 'toggle_community_like' post.pk %}"
+                                          class="community-like-form">
+
+                                        {% csrf_token %}
+
+                                        <button type="submit"
+                                                class="community-icon-button like-icon-button {% if post.user_has_liked %}liked{% endif %}"
+                                                aria-label="{% if post.user_has_liked %}Unlike{% else %}Like{% endif %}"
+                                                title="{% if post.user_has_liked %}Unlike{% else %}Like{% endif %}">
+
+                                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                                            </svg>
+
+                                        </button>
+                                    </form>
+
+                                {% else %}
+
+                                    <a href="/accounts/login/"
+                                       class="community-icon-button like-icon-button"
+                                       title="Log in to Like"
+                                       aria-label="Log in to Like">
+
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1.1 1.1-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                                        </svg>
+
+                                    </a>
+
+                                {% endif %}
+
+
+                                <!-- LIKE COUNT -->
+                                <span class="community-like-count">
+
+                                    <span class="like-number">
+                                        {{ post.total_likes|default:0 }}
+                                    </span>
+
+                                    <span class="like-label">
+                                        {% if post.total_likes == 1 %}
+                                            Like
+                                        {% else %}
+                                            Likes
+                                        {% endif %}
+                                    </span>
+
+                                </span>
+
+                            </div>
+
+
+                            <!-- SAVE BUTTON -->
+                            {% if user.is_authenticated %}
+
+                                <form method="POST"
+                                      action="{% url 'toggle_saved_story' post.pk %}"
+                                      class="community-save-form">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="community-icon-button save-icon-button {% if post.user_has_saved %}saved{% endif %}"
+                                            aria-label="{% if post.user_has_saved %}Remove from Wishlist{% else %}Save to Wishlist{% endif %}"
+                                            title="{% if post.user_has_saved %}Remove from Wishlist{% else %}Save to Wishlist{% endif %}">
+
+                                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M6 3.5A1.5 1.5 0 0 1 7.5 2h9A1.5 1.5 0 0 1 18 3.5V22l-6-4-6 4V3.5Z"/>
+                                        </svg>
+
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <a href="/accounts/login/"
+                                   class="community-icon-button save-icon-button"
+                                   title="Log in to Save"
+                                   aria-label="Log in to Save">
+
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M6 3.5A1.5 1.5 0 0 1 7.5 2h9A1.5 1.5 0 0 1 18 3.5V22l-6-4-6 4V3.5Z"/>
+                                    </svg>
+
+                                </a>
+
+                            {% endif %}
+
+
+                            <!-- COMMENT ICON + DYNAMIC COUNT -->
+                            <details class="community-comments-toggle">
+
+                                <summary class="community-icon-button comment-icon-button"
+                                         aria-label="Show comments"
+                                         title="Show comments">
+
+                                    <svg class="comment-bubble-svg"
+                                         xmlns="http://www.w3.org/2000/svg"
+                                         viewBox="0 0 24 24"
+                                         aria-hidden="true">
+
+                                        <path d="M4 3.5H20V16H10L4 21V3.5Z"/>
+
+                                        <circle cx="8" cy="10" r="0.8"/>
+                                        <circle cx="12" cy="10" r="0.8"/>
+                                        <circle cx="16" cy="10" r="0.8"/>
+
+                                    </svg>
+
+                                    <span class="comment-count">
+                                        {{ post.total_comments|default:0 }}
+                                    </span>
+
+                                </summary>
+
+
+                                <!-- EXPANDABLE COMMENT SECTION -->
+                                <div class="community-comments-section">
+
+                                    <div class="community-comments-heading">
+                                        💬 Comments
+
+                                        <span class="comment-heading-count">
+                                            {{ post.total_comments|default:0 }}
+                                        </span>
+                                    </div>
+
+
+                                    <!-- EXISTING COMMENTS -->
+                                    <div class="community-comments-list">
+
+                                        {% for comment in post.comments.all %}
+
+                                            <div class="community-comment">
+
+                                                <div class="community-comment-details">
+
+                                                    <strong>
+                                                        {{ comment.user.username }}
+                                                    </strong>
+
+                                                    <span>
+                                                        {{ comment.created_at|date:"M d, Y · h:i A" }}
+                                                    </span>
+
+                                                </div>
+
+                                                <p>
+                                                    {{ comment.content|linebreaksbr }}
+                                                </p>
+
+
+                                                <!-- DELETE OWN COMMENT -->
+                                                {% if user.is_authenticated and comment.user_id == user.id %}
+
+                                                    <form method="POST"
+                                                          action="{% url 'delete_community_comment' comment.pk %}">
+
+                                                        {% csrf_token %}
+
+                                                        <button type="submit"
+                                                                class="community-comment-delete"
+                                                                onclick="return confirm('Are you sure you want to delete this comment?')">
+                                                            Delete
+                                                        </button>
+
+                                                    </form>
+
+                                                {% endif %}
+
+                                            </div>
+
+                                        {% empty %}
+
+                                            <p class="community-no-comments">
+                                                No comments yet. Start the conversation!
+                                            </p>
+
+                                        {% endfor %}
+
+                                    </div>
+
+
+                                    <!-- ADD COMMENT FORM -->
+                                    {% if user.is_authenticated %}
+
+                                        <form method="POST"
+                                              action="{% url 'add_community_comment' post.pk %}"
+                                              class="community-comment-form">
+
+                                            {% csrf_token %}
+
+                                            <textarea
+                                                name="content"
+                                                placeholder="Share your thoughts..."
+                                                maxlength="500"
+                                                rows="2"
+                                                required></textarea>
+
+
+                                            <!-- EMOJI PICKER -->
+                                            <details class="comment-emoji-picker">
+
+                                                <summary title="Add an emoji"
+                                                         aria-label="Add an emoji">
+                                                    😊
+                                                </summary>
+
+                                                <div class="comment-emoji-options">
+
+                                                    <button type="button" data-emoji="😊">😊</button>
+                                                    <button type="button" data-emoji="❤️">❤️</button>
+                                                    <button type="button" data-emoji="😍">😍</button>
+                                                    <button type="button" data-emoji="🌿">🌿</button>
+                                                    <button type="button" data-emoji="🌸">🌸</button>
+                                                    <button type="button" data-emoji="🌻">🌻</button>
+                                                    <button type="button" data-emoji="🌳">🌳</button>
+                                                    <button type="button" data-emoji="🦋">🦋</button>
+                                                    <button type="button" data-emoji="🐦">🐦</button>
+                                                    <button type="button" data-emoji="🌈">🌈</button>
+                                                    <button type="button" data-emoji="✨">✨</button>
+                                                    <button type="button" data-emoji="👍">👍</button>
+
+                                                </div>
+
+                                            </details>
+
+                                            <button type="submit">
+                                                Post Comment
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <p class="community-comment-login">
+                                            <a href="/accounts/login/">Log in</a>
+                                            to join the conversation.
+                                        </p>
+
+                                    {% endif %}
+
+                                </div>
+
+                            </details>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <!-- EMPTY COMMUNITY / SEARCH / FILTER RESULTS -->
+                <div class="community-empty">
+
+                    <span>🌱</span>
+
+                    {% if search_query or location_query or visit_date %}
+
+                        <h2>No matching stories found</h2>
+
+                        <p>
+                            We couldn't find any stories matching your
+                            search or selected filters.
+                            Try changing your search, location or visit date.
+                        </p>
+
+                    {% else %}
+
+                        <h2>No stories yet</h2>
+
+                        <p>
+                            Be the first to share your nature experience!
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

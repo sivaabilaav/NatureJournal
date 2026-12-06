@@ -1,0 +1,203 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}
+Nature Journal | Discover Nature
+{% endblock %}
+
+{% block content %}
+
+
+<!-- =====================================
+     HERO SECTION
+===================================== -->
+
+<section class="hero-section">
+
+    <div class="hero-content">
+
+        <h1>Discover the Beauty of Nature</h1>
+
+        <p>
+            Explore inspiring stories, breathtaking landscapes,
+            fascinating wildlife and the wonders of our natural world.
+        </p>
+
+        <a href="/#explore" class="hero-btn">
+            Explore Nature
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     ABOUT NATURE JOURNAL
+===================================== -->
+
+<section class="about-section" id="about">
+
+    <div class="container">
+
+        <div class="about-heading">
+
+            <span class="about-label">
+                OUR WORLD, OUR WONDER
+            </span>
+
+            <h2>
+                Discover the Beauty<br>
+                Beyond the Ordinary
+            </h2>
+
+            <p class="about-description">
+                Every corner of nature holds a story worth discovering.
+                From the quiet charm of ancient forests to the beauty
+                of blooming flowers and the wonders of wildlife,
+                Nature Journal brings you closer to the world around us.
+            </p>
+
+            <div class="about-categories">
+
+                <span>FORESTS</span>
+
+                <i></i>
+
+                <span>MOUNTAINS</span>
+
+                <i></i>
+
+                <span>FLOWERS</span>
+
+                <i></i>
+
+                <span>WILDLIFE</span>
+
+            </div>
+
+            <div class="about-bottom-line"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FEATURED ARTICLES
+===================================== -->
+
+<section class="featured-section" id="explore">
+
+    <div class="container">
+
+        <div class="featured-heading">
+
+            <span class="featured-label">
+                EXPLORE OUR JOURNAL
+            </span>
+
+            <h2>Stories from the Natural World</h2>
+
+            <p>
+                Discover inspiring stories and explore the beauty
+                of forests, mountains, flowers and wildlife.
+            </p>
+
+        </div>
+
+
+        <!-- One article from each category -->
+
+        <div class="row g-4 mt-4">
+
+            {% for article in featured_articles %}
+
+                <div class="col-md-6 col-lg-3">
+
+                    <div class="featured-card">
+
+                        {% if article.cover_image %}
+
+                            <img
+                               src="{{ article.cover_image.url }}"
+                               alt="{{ article.title }}"
+                               class="featured-image"
+                               onerror="this.style.display='none'"
+                            >
+
+                        {% endif %}
+
+                        <div class="featured-card-content">
+
+                            <span class="featured-category">
+                                {{ article.category.name }}
+                            </span>
+
+                            <h3>{{ article.title }}</h3>
+
+                            <p>
+                                {{ article.excerpt|truncatewords:18 }}
+                            </p>
+
+                            <a href="{% url 'article_detail' article.slug %}">
+                                Read More →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12 text-center">
+
+                    <p>No published articles available yet.</p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     NATURE QUOTE OF THE DAY
+===================================== -->
+
+<section class="quote-section">
+
+    <div class="quote-content">
+
+        <span class="quote-label">
+            A MOMENT WITH NATURE
+        </span>
+
+        <div class="quote-mark">“</div>
+
+        <h2>
+            Look deep into nature, and then you will understand everything better.
+        </h2>
+
+        <p class="quote-author">
+            — Albert Einstein
+        </p>
+
+        <span class="quote-decoration">
+            ✦ &nbsp; NATURE QUOTE OF THE DAY &nbsp; ✦
+        </span>
+
+    </div>
+
+</section>
+
+
+{% endblock %}

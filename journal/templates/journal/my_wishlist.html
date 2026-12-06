@@ -1,0 +1,126 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="wishlist-section">
+
+    <div class="wishlist-container">
+
+        <!-- WISHLIST HEADING -->
+
+        <div class="wishlist-heading">
+
+            <h1>
+                <span class="wishlist-heading-icon">🔖</span>
+                My Wishlist
+            </h1>
+
+            <p>Your collection of saved nature stories.</p>
+
+            <a href="{% url 'community_feed' %}" class="wishlist-back-button">
+                ← Explore Community
+            </a>
+
+        </div>
+
+        <!-- WISHLIST GRID -->
+
+        <div class="wishlist-grid">
+
+            {% for saved in saved_stories %}
+
+                {% with post=saved.community_post %}
+
+                    <article class="wishlist-card">
+
+                        <!-- STORY IMAGE -->
+
+                        <div class="wishlist-image"
+                            style="--story-image: url('{{ post.image.url }}');">
+
+                            <img src="{{ post.image.url }}"
+                                 alt="{{ post.title }}">
+
+                        </div>
+
+                        <!-- STORY CONTENT -->
+
+                        <div class="wishlist-content">
+
+                            <span class="wishlist-author">
+                                👤 {{ post.author.username }}
+                            </span>
+
+                            <h2>{{ post.title }}</h2>
+
+                            <p class="wishlist-experience">
+                                {{ post.experience|truncatewords:30 }}
+                            </p>
+
+                            {% if post.location %}
+
+                                <p class="wishlist-meta">
+                                    📍 {{ post.location }}
+                                </p>
+
+                            {% endif %}
+
+                            {% if post.visit_date %}
+
+                                <p class="wishlist-meta">
+                                    📅 {{ post.visit_date|date:"M d, Y" }}
+                                </p>
+
+                            {% endif %}
+
+                            <!-- REMOVE FROM WISHLIST -->
+
+                            <form method="POST"
+                                  action="{% url 'toggle_saved_story' post.pk %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="wishlist-remove-button">
+                                    🔖 Remove from Wishlist
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </article>
+
+                {% endwith %}
+
+            {% empty %}
+
+                <!-- EMPTY WISHLIST -->
+
+                <div class="wishlist-empty">
+
+                    <span>🌱</span>
+
+                    <h2>Your Wishlist is Empty</h2>
+
+                    <p>
+                        Save your favourite nature stories to find them here.
+                    </p>
+
+                    <a href="{% url 'community_feed' %}">
+                        Explore Nature Community
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

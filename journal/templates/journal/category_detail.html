@@ -1,0 +1,113 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}
+{{ category.name }} | Nature Journal
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================
+     CATEGORY HEADER
+===================================== -->
+
+<section class="category-header-section">
+
+    <div class="category-header-content">
+
+        <span class="category-header-label">
+            EXPLORE NATURE
+        </span>
+
+        <h1>{{ category.name }}</h1>
+
+        {% if category.description %}
+            <p>{{ category.description }}</p>
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     CATEGORY ARTICLES
+===================================== -->
+
+<section class="category-articles-section">
+
+    <div class="container">
+
+        <div class="category-articles-heading">
+
+            <span>DISCOVER MORE</span>
+
+            <h2>Stories from {{ category.name }}</h2>
+
+        </div>
+
+        <div class="row g-4 mt-3">
+
+            {% for article in articles %}
+
+                <div class="col-12 col-md-6 col-lg-3">
+
+                    <div class="featured-card category-article-card">
+
+                        {% if article.cover_image %}
+                            <img
+                                src="{{ article.cover_image.url }}"
+                                alt="{{ article.title }}"
+                                class="featured-image"
+                            >
+                        {% endif %}
+
+                        <div class="featured-card-content">
+
+                            <span class="featured-category">
+                                {{ category.name }}
+                            </span>
+
+                            <h3>{{ article.title }}</h3>
+
+                            <p>
+                                {{ article.excerpt|truncatewords:18 }}
+                            </p>
+
+                            <a href="{% url 'article_detail' article.slug %}">
+                                Read More →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% empty %}
+
+                <div class="col-12 text-center">
+
+                    <p class="category-empty-message">
+                        No published articles are available in this category yet.
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+        <div class="category-back-link">
+
+            <a href="{% url 'home' %}">
+                ← Back to Home
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

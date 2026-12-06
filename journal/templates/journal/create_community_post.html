@@ -1,0 +1,206 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Share Your Nature Story | Nature Journal{% endblock %}
+
+{% block content %}
+
+<section class="community-create-section">
+
+    <div class="community-create-container">
+
+        <!-- PAGE HEADING -->
+        <div class="community-create-heading">
+
+            <h1>
+                Share Your Nature Story
+                <span class="create-heading-icon">🌱</span>
+            </h1>
+
+            <p>
+                Every journey has a story.
+                Share your beautiful moments with nature.
+            </p>
+
+        </div>
+
+        <!-- CREATE STORY FORM -->
+        <div class="community-create-card">
+
+            <!-- STORY SUCCESS MESSAGE -->
+            {% for message in messages %}
+                {% if 'story' in message.tags %}
+                    <div class="community-success">
+                        {{ message }}
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <!-- STORY TITLE -->
+                <div class="community-form-group">
+
+                    <label for="{{ form.title.id_for_label }}">
+                        Story Title
+                    </label>
+
+                    {{ form.title }}
+
+                    {% for error in form.title.errors %}
+                        <div class="community-error">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <!-- NATURE PHOTOGRAPH -->
+                <div class="community-form-group">
+
+                    <label for="{{ form.image.id_for_label }}">
+                        Upload Nature Photograph
+                    </label>
+
+                    {{ form.image }}
+
+                    <p class="community-image-hint">
+                        <span>🌿</span>
+                        For the best display, landscape photographs are recommended.
+                        Portrait photographs are also welcome.
+                    </p>
+
+                    {% for error in form.image.errors %}
+                        <div class="community-error">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <!-- PERSONAL EXPERIENCE -->
+                <div class="community-form-group">
+
+                    <label for="{{ form.experience.id_for_label }}">
+                        Your Nature Experience
+                    </label>
+
+                    {{ form.experience }}
+
+                    <!-- EMOJI PICKER -->
+                    <div class="experience-emoji-section">
+
+                        <button
+                            type="button"
+                            class="experience-emoji-toggle"
+                            id="experienceEmojiToggle"
+                            aria-expanded="false"
+                            aria-controls="experienceEmojiPicker">
+
+                            😊 Add Emoji
+
+                        </button>
+
+                        <div
+                            class="experience-emoji-picker"
+                            id="experienceEmojiPicker"
+                            hidden>
+
+                            <button type="button" data-emoji="🌿">🌿</button>
+                            <button type="button" data-emoji="🌱">🌱</button>
+                            <button type="button" data-emoji="🌳">🌳</button>
+                            <button type="button" data-emoji="🌲">🌲</button>
+                            <button type="button" data-emoji="🌸">🌸</button>
+                            <button type="button" data-emoji="🌻">🌻</button>
+                            <button type="button" data-emoji="🌺">🌺</button>
+                            <button type="button" data-emoji="🌼">🌼</button>
+                            <button type="button" data-emoji="🦋">🦋</button>
+                            <button type="button" data-emoji="🐦">🐦</button>
+                            <button type="button" data-emoji="🐝">🐝</button>
+                            <button type="button" data-emoji="🐿️">🐿️</button>
+                            <button type="button" data-emoji="🍃">🍃</button>
+                            <button type="button" data-emoji="☀️">☀️</button>
+                            <button type="button" data-emoji="🌈">🌈</button>
+                            <button type="button" data-emoji="🌧️">🌧️</button>
+                            <button type="button" data-emoji="🌊">🌊</button>
+                            <button type="button" data-emoji="❤️">❤️</button>
+                            <button type="button" data-emoji="😍">😍</button>
+                            <button type="button" data-emoji="✨">✨</button>
+
+                        </div>
+
+                    </div>
+
+                    {% for error in form.experience.errors %}
+                        <div class="community-error">
+                            {{ error }}
+                        </div>
+                    {% endfor %}
+
+                </div>
+
+                <!-- LOCATION AND DATE -->
+                <div class="community-form-row">
+
+                    <div class="community-form-group">
+
+                        <label for="{{ form.location.id_for_label }}">
+                            Location
+                            <span class="community-optional">
+                                (Optional)
+                            </span>
+                        </label>
+
+                        {{ form.location }}
+
+                        {% for error in form.location.errors %}
+                            <div class="community-error">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="community-form-group">
+
+                        <label for="{{ form.visit_date.id_for_label }}">
+                            Visit Date
+                            <span class="community-optional">
+                                (Optional)
+                            </span>
+                        </label>
+
+                        {{ form.visit_date }}
+
+                        {% for error in form.visit_date.errors %}
+                            <div class="community-error">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+                </div>
+
+                <!-- SUBMIT BUTTON -->
+                <button type="submit" class="community-submit-btn">
+                    Share My Story 🌱
+                </button>
+
+                <p class="community-note">
+                    Your story will be reviewed by our admin
+                    before appearing in the community.
+                </p>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

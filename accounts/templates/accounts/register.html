@@ -1,0 +1,156 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}Create Account | Nature Journal{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="register-card register-page-card">
+
+        <h2>Join Nature Journal 🌿</h2>
+
+        <p class="register-subtitle">
+            Create an account and become part of our nature community.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="register-error">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <!-- FULL NAME -->
+            <div class="register-field">
+
+                <label for="{{ form.first_name.id_for_label }}">
+                    Full Name
+                </label>
+
+                {{ form.first_name }}
+
+                {% for error in form.first_name.errors %}
+                    <div class="register-error">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- EMAIL ADDRESS -->
+            <div class="register-field">
+
+                <label for="{{ form.email.id_for_label }}">
+                    Email Address
+                </label>
+
+                {{ form.email }}
+
+                {% for error in form.email.errors %}
+                    <div class="register-error">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="register-field">
+
+                <label for="{{ form.password1.id_for_label }}">
+                    Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    {{ form.password1 }}
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-toggle="id_password1"
+                            aria-label="Show password">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2">
+
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <path class="eye-slash" d="M3 3l18 18"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                {% for error in form.password1.errors %}
+                    <div class="register-error">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+            <div class="register-field">
+
+                <label for="{{ form.password2.id_for_label }}">
+                    Confirm Password
+                </label>
+
+                <div class="password-wrapper">
+
+                    {{ form.password2 }}
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-toggle="id_password2"
+                            aria-label="Show password">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2">
+
+                            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <path class="eye-slash" d="M3 3l18 18"/>
+
+                        </svg>
+
+                    </button>
+
+                </div>
+
+                {% for error in form.password2.errors %}
+                    <div class="register-error">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- CREATE ACCOUNT -->
+            <button type="submit" class="register-submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="register-login-link">
+            Already have an account?
+            <a href="{% url 'accounts:login' %}">Login</a>
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

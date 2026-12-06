@@ -1,0 +1,62 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="delete-community-section">
+
+    <div class="delete-community-container">
+
+        <div class="delete-community-heading">
+            <span class="delete-icon">🌿</span>
+            <h1>Delete Your Nature Story</h1>
+            <p>Are you sure you want to remove this story?</p>
+        </div>
+
+        <div class="delete-community-card">
+
+            <div class="delete-story-preview">
+
+                {% if community_post.image %}
+                    <img
+                        src="{{ community_post.image.url }}"
+                        alt="{{ community_post.title }}"
+                        class="delete-story-image">
+                {% endif %}
+
+                <h3>{{ community_post.title }}</h3>
+
+                <p>{{ community_post.experience }}</p>
+
+                {% if community_post.location %}
+                    <p>📍 {{ community_post.location }}</p>
+                {% endif %}
+
+            </div>
+
+            <div class="delete-warning">
+                Are you sure? Once deleted, this nature story
+                cannot be recovered.
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <button type="submit" class="delete-confirm-button">
+                    Yes, Delete My Story
+                </button>
+            </form>
+
+            <a href="{% url 'my_contributions' %}"
+               class="delete-cancel-button">
+                Cancel
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

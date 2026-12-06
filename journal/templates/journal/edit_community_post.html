@@ -1,0 +1,101 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="community-create-section">
+
+    <div class="community-create-container">
+
+        <div class="community-create-heading">
+            <span class="community-create-icon">🌿</span>
+            <h1>Edit Your Nature Story</h1>
+            <p>Update your nature experience and share it again.</p>
+        </div>
+
+        <div class="community-create-card">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        Please correct the errors below.
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <!-- Story Title -->
+                <div class="community-form-group">
+                    <label for="{{ form.title.id_for_label }}">
+                        Story Title
+                    </label>
+                    {{ form.title }}
+                </div>
+
+                <!-- Nature Photograph -->
+                <div class="community-form-group">
+                    <label for="{{ form.image.id_for_label }}">
+                        Upload Nature Photograph
+                    </label>
+
+                {% if community_post.image %}
+                   <p class="current-image-label">
+                      Current photograph
+                    </p>
+
+                  <img
+                    src="{{ community_post.image.url }}"
+                    alt="{{ community_post.title }}"
+                    class="edit-current-image">
+               {% endif %}  
+
+                    {{ form.image }}
+                </div>
+
+                <!-- Experience -->
+                <div class="community-form-group">
+                    <label for="{{ form.experience.id_for_label }}">
+                        Your Nature Experience
+                    </label>
+                    {{ form.experience }}
+                </div>
+
+                <!-- Location -->
+                <div class="community-form-group">
+                    <label for="{{ form.location.id_for_label }}">
+                        Location (Optional)
+                    </label>
+                    {{ form.location }}
+                </div>
+
+                <!-- Visit Date -->
+                <div class="community-form-group">
+                    <label for="{{ form.visit_date.id_for_label }}">
+                        Visit Date (Optional)
+                    </label>
+                    {{ form.visit_date }}
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="community-submit-button">
+                    Update My Story
+                </button>
+
+                <!-- Cancel -->
+                <a href="{% url 'my_contributions' %}"
+                   class="btn btn-outline-secondary w-100 mt-2">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

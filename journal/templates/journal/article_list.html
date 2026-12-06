@@ -1,0 +1,114 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Explore Nature | Nature Journal{% endblock %}
+
+{% block content %}
+
+<section class="explore-section">
+
+    <!-- Explore Header -->
+    <div class="explore-header">
+
+        <span class="explore-label">
+            DISCOVER THE NATURAL WORLD
+        </span>
+
+        <h1>Explore Nature</h1>
+
+        <p>
+            Discover stories, explore beautiful landscapes,
+            and find inspiration in the wonders of nature.
+        </p>
+
+    </div>
+
+
+    <div class="explore-container">
+
+        
+
+        <!-- Explore Discovery Cards -->
+        {% if discoveries %}
+
+            <div class="explore-grid">
+
+                {% for discovery in discoveries %}
+
+                    <article class="explore-card">
+
+                        <!-- Discovery Image -->
+                        <div class="explore-image-wrapper">
+
+                            <img
+                                src="{{ discovery.image.url }}"
+                                alt="{{ discovery.title }}"
+                                class="explore-image"
+                            >
+
+                        </div>
+
+
+                        <!-- Discovery Content -->
+                        <div class="explore-card-content">
+
+                            <span class="explore-category">
+                                {{ discovery.category.name }}
+                            </span>
+
+                            <h2>
+                                {{ discovery.title }}
+                            </h2>
+
+                            <p>
+                                {{ discovery.description }}
+                            </p>
+
+
+                            <!-- Card Footer -->
+                            <div class="explore-card-footer">
+
+                                <span>
+                                    {{ discovery.created_at|date:"M d, Y" }}
+                                </span>
+
+                                <a href="{% url 'category_detail' discovery.category.slug %}">
+                                    Explore {{ discovery.category.name }} →
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <!-- Empty State -->
+            <div class="explore-empty">
+
+                <h2>No Discoveries Found</h2>
+
+                <p>
+                    There are no discoveries in this category yet.
+                    Explore another category!
+                </p>
+
+                <a href="{% url 'article_list' %}">
+                    View All Discoveries
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+{% endblock %}

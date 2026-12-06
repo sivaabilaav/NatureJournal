@@ -1,0 +1,172 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<section class="my-contributions-section">
+
+    <div class="my-contributions-container">
+
+        <!-- PAGE HEADING -->
+
+        <div class="my-contributions-heading">
+
+            <div class="contributions-title-row">
+                <h1>My Contributions</h1>
+                <span class="my-contributions-icon">🌿</span>
+            </div>
+
+            <p>All your nature stories in one place.</p>
+
+            <a href="{% url 'create_community_post' %}"
+               class="contribution-create-button">
+                + Share New Story
+            </a>
+
+        </div>
+
+
+        <!-- DISMISSIBLE SUCCESS NOTIFICATIONS -->
+
+        {% if messages %}
+            {% for message in messages %}
+
+                {% if 'contribution_edit' in message.tags or 'contribution_delete' in message.tags %}
+
+                    <div class="alert alert-success alert-dismissible fade show contribution-notice"
+                         role="alert">
+
+                        <span>{{ message }}</span>
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"
+                                aria-label="Close">
+                        </button>
+
+                    </div>
+
+                {% endif %}
+
+            {% endfor %}
+        {% endif %}
+
+
+        <!-- CONTRIBUTIONS GRID -->
+
+        <div class="my-contributions-grid">
+
+            {% for post in community_posts %}
+
+                <article class="contribution-card">
+
+                    <!-- STORY IMAGE -->
+
+                    <div class="contribution-image"
+                         style="--story-image: url('{{ post.image.url }}');">
+
+                        <img src="{{ post.image.url }}"
+                             alt="{{ post.title }}">
+
+                    </div>
+
+
+                    <!-- STORY CONTENT -->
+
+                    <div class="contribution-content">
+
+                        <div class="contribution-status-row">
+
+                            <span class="contribution-status status-{{ post.status }}">
+                                {{ post.get_status_display }}
+                            </span>
+
+                        </div>
+
+                        <h2>{{ post.title }}</h2>
+
+
+                        <!-- EXPERIENCE WITH READ MORE -->
+
+                        <div class="contribution-experience-wrapper">
+
+                            <p class="contribution-experience">
+                                {{ post.experience }}
+                            </p>
+
+                            <button type="button"
+                                    class="contribution-read-more"
+                                    hidden>
+                                Read More
+                            </button>
+
+                        </div>
+
+
+                        {% if post.location %}
+
+                            <p class="contribution-meta">
+                                📍 {{ post.location }}
+                            </p>
+
+                        {% endif %}
+
+
+                        {% if post.visit_date %}
+
+                            <p class="contribution-meta">
+                                📅 {{ post.visit_date|date:"M d, Y" }}
+                            </p>
+
+                        {% endif %}
+
+
+                        <!-- EDIT AND DELETE -->
+
+                        <div class="contribution-actions">
+
+                            <a href="{% url 'edit_community_post' post.pk %}"
+                               class="contribution-edit-button">
+                                Edit Story
+                            </a>
+
+                            <a href="{% url 'delete_community_post' post.pk %}"
+                               class="contribution-delete-button">
+                                Delete
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% empty %}
+
+                <!-- EMPTY CONTRIBUTIONS -->
+
+                <div class="contributions-empty">
+
+                    <span>🌱</span>
+
+                    <h2>No Stories Yet</h2>
+
+                    <p>You haven't shared any nature experiences yet.</p>
+
+                    <a href="{% url 'create_community_post' %}"
+                       class="contribution-create-button">
+                        Share Your First Story
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

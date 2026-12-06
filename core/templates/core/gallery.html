@@ -1,0 +1,116 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Nature in Motion | Nature Journal{% endblock %}
+
+{% block content %}
+
+<!-- Gallery Introduction -->
+<section class="gallery-intro">
+
+    <span class="gallery-subtitle">A WORLD OF NATURAL BEAUTY</span>
+
+    <h1>Nature in Motion</h1>
+
+    <p>
+        Explore the beauty of our natural world through
+        breathtaking moments, landscapes and wildlife.
+    </p>
+
+</section>
+
+
+<!-- Continuous Nature Gallery -->
+<section class="nature-gallery">
+
+    <div class="gallery-columns">
+
+        <!-- Column 1 -->
+        <div class="gallery-column column-up">
+            <div class="gallery-track">
+
+                <img src="{% static 'images/gallery/nature-1-01-forest-sunlight.jpg' %}" alt="Sunlight through a forest">
+                <img src="{% static 'images/gallery/nature-1-02-alpine-peak.jpg' %}" alt="Alpine mountain peak">
+                <img src="{% static 'images/gallery/nature-1-03-sunflower.jpg' %}" alt="Sunflower">
+                <img src="{% static 'images/gallery/nature-1-04-spotted-deer.jpg' %}" alt="Spotted deer">
+                <img src="{% static 'images/gallery/nature-1-05-forest-waterfall.jpg' %}" alt="Forest waterfall">
+
+                <!-- Duplicate for seamless animation -->
+                <img src="{% static 'images/gallery/nature-1-01-forest-sunlight.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-1-02-alpine-peak.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-1-03-sunflower.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-1-04-spotted-deer.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-1-05-forest-waterfall.jpg' %}" alt="" aria-hidden="true">
+
+            </div>
+        </div>
+
+
+        <!-- Column 2 -->
+        <div class="gallery-column column-down">
+            <div class="gallery-track">
+
+                <img src="{% static 'images/gallery/nature-2-01-cherry-blossoms.jpg' %}" alt="Cherry blossoms">
+                <img src="{% static 'images/gallery/nature-2-02-kingfisher.jpg' %}" alt="Kingfisher bird">
+                <img src="{% static 'images/gallery/nature-2-03-mountain-lake.jpg' %}" alt="Mountain lake">
+                <img src="{% static 'images/gallery/nature-2-04-lavender-field.jpg' %}" alt="Lavender field">
+                <img src="{% static 'images/gallery/nature-2-05-golden-sunset-birds.jpg' %}" alt="Ocean sunset">
+
+                <!-- Duplicate for seamless animation -->
+                <img src="{% static 'images/gallery/nature-2-01-cherry-blossoms.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-2-02-kingfisher.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-2-03-mountain-lake.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-2-04-lavender-field.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-2-05-golden-sunset-birds.jpg' %}" alt="" aria-hidden="true">
+
+            </div>
+        </div>
+
+
+        <!-- Column 3 -->
+        <div class="gallery-column column-up">
+            <div class="gallery-track">
+
+                <img src="{% static 'images/gallery/nature-3-01-tropical-waterfall.jpg' %}" alt="Tropical waterfall">
+                <img src="{% static 'images/gallery/nature-3-02-plumeria-flowers.jpg' %}" alt="Plumeria flowers">
+                <img src="{% static 'images/gallery/nature-3-03-resting-tiger.jpg' %}" alt="Tiger in the forest">
+                <img src="{% static 'images/gallery/nature-3-04-misty-valley.jpg' %}" alt="Misty green valley">
+                <img src="{% static 'images/gallery/nature-3-05-pink-wildflowers.jpg' %}" alt="Pink wildflowers">
+
+                <!-- Duplicate for seamless animation -->
+                <img src="{% static 'images/gallery/nature-3-01-tropical-waterfall.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-3-02-plumeria-flowers.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-3-03-resting-tiger.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-3-04-misty-valley.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-3-05-pink-wildflowers.jpg' %}" alt="" aria-hidden="true">
+
+            </div>
+        </div>
+
+
+        <!-- Column 4 -->
+        <div class="gallery-column column-down">
+            <div class="gallery-track">
+
+                <img src="{% static 'images/gallery/nature-4-01-mountain-reflection.jpg' %}" alt="Mountain reflection">
+                <img src="{% static 'images/gallery/nature-4-02-red-squirrel.jpg' %}" alt="Red squirrel">
+                <img src="{% static 'images/gallery/nature-4-03-purple-water-lily.jpg' %}" alt="Purple water lily">
+                <img src="{% static 'images/gallery/nature-4-04-flamingos.jpg' %}" alt="Flamingos">
+                <img src="{% static 'images/gallery/nature-4-05-forest-fox.jpg' %}" alt="Coastal lighthouse">
+
+                <!-- Duplicate for seamless animation -->
+                <img src="{% static 'images/gallery/nature-4-01-mountain-reflection.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-4-02-red-squirrel.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-4-03-purple-water-lily.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-4-04-flamingos.jpg' %}" alt="" aria-hidden="true">
+                <img src="{% static 'images/gallery/nature-4-05-forest-fox.jpg' %}" alt="" aria-hidden="true">
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

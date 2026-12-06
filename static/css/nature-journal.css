@@ -1,12 +1,5 @@
-
 /* =============================================
-   NATURE JOURNAL
-   FRESH BOTANICAL EDITORIAL DESIGN
-============================================= */
-
-
-/* =============================================
-   01. GLOBAL STYLES
+    GLOBAL STYLES-nature
 ============================================= */
 
 :root {
@@ -50,9 +43,8 @@ a {
     transition: all 0.3s ease;
 }
 
-
 /* =============================================
-   02. STICKY NAVIGATION BAR
+    STICKY NAVIGATION BAR
 ============================================= */
 
 .nature-navbar {
@@ -126,7 +118,7 @@ a {
 }
 
 /* =============================================
-   03. HOMEPAGE HERO
+   HOMEPAGE HERO
 ============================================= */
 
 .hero-section {
@@ -178,7 +170,6 @@ a {
     line-height: 1.9;
 }
 
-
 /* =============================================
    04. PREMIUM BUTTON
 ============================================= */
@@ -207,13 +198,7 @@ a {
 }
 
 /* =============================================
-   05. HOMEPAGE ABOUT SECTION
-============================================= */
-
-
-
-/* =============================================
-   HOMEPAGE ABOUT - PREMIUM EDITORIAL DESIGN
+   HOMEPAGE ABOUT 
 ============================================= */
 
 .about-section {
@@ -339,10 +324,8 @@ a {
 
 }
 
-
-
 /* =============================================
-   06. FEATURED ARTICLES
+ FEATURED ARTICLES
 ============================================= */
 
 .featured-section {
@@ -470,9 +453,8 @@ a {
 }
 
 /* =========================================
-   ABOUT HERO - BOTANICAL EDITORIAL DESIGN
+   ABOUT HERO 
 ========================================= */
-
 
 .about-hero-label {
     display: inline-block;
@@ -631,9 +613,8 @@ a {
     
 }
 
-
 /* =============================================
-   08. ABOUT PAGE STORY
+   ABOUT PAGE STORY
 ============================================= */
 
 .about-story-section {
@@ -666,9 +647,8 @@ a {
     margin-bottom: 17px;
 }
 
-
 /* =============================================
-   09. ABOUT PAGE PURPOSE
+   ABOUT PAGE PURPOSE
 ============================================= */
 
 .about-purpose-section {
@@ -776,9 +756,8 @@ a {
 
 }
 
-
 /* =========================================
-   10. ABOUT EXPLORE - COMPACT PREMIUM SECTION
+ ABOUT EXPLORE - COMPACT PREMIUM SECTION
 ========================================= */
 
 .about-explore-section {
@@ -1100,10 +1079,8 @@ a {
     }
 }
 
-
 /* =============================================
-   11. ARTICLE DETAIL HEADER
-   PREMIUM BOTANICAL EDITORIAL DESIGN
+   ARTICLE DETAIL HEADER
 ============================================= */
 
 .article-header-section {
@@ -1149,9 +1126,8 @@ a {
     letter-spacing: 0.3px;
     margin-bottom: 0;
 }
-
 /* =============================================
-   12. ARTICLE MAIN SECTION
+    ARTICLE MAIN SECTION
    LEFT IMAGE - RIGHT CONTENT
 ============================================= */
 
@@ -1186,10 +1162,8 @@ a {
     border-radius: 5px;
     box-shadow: none;
 }
-
-
 /* =============================================
-   13. ARTICLE READING CONTENT
+ARTICLE READING CONTENT
 ============================================= */
 
 .article-reading-container {
@@ -1234,10 +1208,8 @@ a {
     margin-bottom: 0;
 }
 
-
-
 /* =============================================
-   14. ARTICLE BACK BUTTON
+ ARTICLE BACK BUTTON
 ============================================= */
 
 .article-back-link {
@@ -1265,10 +1237,8 @@ a {
     transform: translateY(-3px);
 }
 
-
-
 /* =============================================
-   15. RESPONSIVE DESIGN - TABLET
+   RESPONSIVE DESIGN - TABLET
 ============================================= */
 
 @media (max-width: 800px) {
@@ -1370,10 +1340,8 @@ a {
     }
 
 }
-
-
 /* =============================================
-   16. RESPONSIVE DESIGN - MOBILE
+   RESPONSIVE DESIGN - MOBILE
 ============================================= */
 
 @media (max-width: 480px) {
@@ -1469,7 +1437,7 @@ a {
 }
 
 /* =============================================
-   17. CATEGORY PAGE DESIGN
+    CATEGORY PAGE DESIGN
 ============================================= */
 
 /* Category Header */
@@ -1566,7 +1534,6 @@ a {
     flex-grow: 1;
 }
 
-
 /* Back to Home */
 
 .category-back-link {
@@ -1651,9 +1618,8 @@ a {
 
 }
 
-
 /* =============================================
-   18. PREMIUM NAVBAR CATEGORY DROPDOWN
+    PREMIUM NAVBAR CATEGORY DROPDOWN
 ============================================= */
 
 /* Dropdown Container */
@@ -1779,12 +1745,9 @@ a {
     transform: translateY(-3px);
 }
 
-
 /* =============================================
-   PHASE 4 - NATURE GALLERY
-   Continuous Vertical Image Animation
+ NATURE GALLERY Continuous Vertical Image Animation
 ============================================= */
-
 
 /* 1. GALLERY INTRODUCTION */
 
@@ -2304,7 +2267,6 @@ a {
         margin-bottom: 12px;
     }
 }
-
 
 /* =========================================
    NATURE JOURNAL - FINAL RESPONSIVE NAVBAR
@@ -3427,8 +3389,7 @@ a {
 
 
 /* ==========================================
-   PREMIUM ADAPTIVE STORY IMAGES
-   MY CONTRIBUTIONS
+   STORY IMAGES MY CONTRIBUTIONS
 ========================================== */
 
 .contribution-image {
@@ -3630,8 +3591,6 @@ a {
         padding: 19px;
     }
 }
-
-
 
 /* =========================================
    NATURE JOURNAL - EDIT STORY PAGE
@@ -4606,7 +4565,6 @@ a {
     background: #edf4ed;
     transform: scale(1.06);
 }
-
 
 /* ==========================================
    LIKE ICON + COUNT

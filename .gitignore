@@ -19,3 +19,11 @@ staticfiles/
 
 # Local database files
 *.sqlite3
+
+# Other virtual environments
+.venv/
+venv312/
+
+# OS files
+.DS_Store
+Thumbs.db

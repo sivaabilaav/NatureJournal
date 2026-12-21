@@ -3,11 +3,13 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login, authenticate, logout
 from django.contrib.auth.models import User
 from django.contrib import messages
+from django.views.decorators.csrf import ensure_csrf_cookie
 
 from .forms import UserRegisterForm
 
 
 # USER REGISTRATION
+@ensure_csrf_cookie
 def register_view(request):
     if request.user.is_authenticated:
         return redirect('home')

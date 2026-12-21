@@ -8,9 +8,7 @@
 
 <section class="explore-section">
 
-    <!-- Explore Header -->
     <div class="explore-header">
-
         <span class="explore-label">
             DISCOVER THE NATURAL WORLD
         </span>
@@ -21,15 +19,10 @@
             Discover stories, explore beautiful landscapes,
             and find inspiration in the wonders of nature.
         </p>
-
     </div>
-
 
     <div class="explore-container">
 
-        
-
-        <!-- Explore Discovery Cards -->
         {% if discoveries %}
 
             <div class="explore-grid">
@@ -38,35 +31,24 @@
 
                     <article class="explore-card">
 
-                        <!-- Discovery Image -->
                         <div class="explore-image-wrapper">
-
                             <img
                                 src="{{ discovery.image.url }}"
                                 alt="{{ discovery.title }}"
                                 class="explore-image"
                             >
-
                         </div>
 
-
-                        <!-- Discovery Content -->
                         <div class="explore-card-content">
 
                             <span class="explore-category">
                                 {{ discovery.category.name }}
                             </span>
 
-                            <h2>
-                                {{ discovery.title }}
-                            </h2>
+                            <h2>{{ discovery.title }}</h2>
 
-                            <p>
-                                {{ discovery.description }}
-                            </p>
+                            <p>{{ discovery.description }}</p>
 
-
-                            <!-- Card Footer -->
                             <div class="explore-card-footer">
 
                                 <span>
@@ -89,19 +71,31 @@
 
         {% else %}
 
-            <!-- Empty State -->
             <div class="explore-empty">
 
-                <h2>No Discoveries Found</h2>
+                <h2>New Discoveries Are Coming Soon!</h2>
 
                 <p>
-                    There are no discoveries in this category yet.
-                    Explore another category!
+                    We are preparing beautiful nature stories for you.
+                    Meanwhile, explore our nature categories and discover
+                    the beauty of the natural world.
                 </p>
 
-                <a href="{% url 'article_list' %}">
-                    View All Discoveries
-                </a>
+                <div class="explore-empty-actions">
+
+                    <a href="{% url 'home' %}">
+                        Back to Home
+                    </a>
+
+                    <a href="{% url 'category_detail' 'forest' %}">
+                        Explore Forest
+                    </a>
+
+                    <a href="{% url 'category_detail' 'wildlife' %}">
+                        Explore Wildlife
+                    </a>
+
+                </div>
 
             </div>
 
